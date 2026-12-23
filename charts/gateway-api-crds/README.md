@@ -1,11 +1,11 @@
 # gateway-api-crds
 
 CustomResourceDefinitions vendored from [https://github.com/kubernetes-sigs/gateway-api](https://github.com/kubernetes-sigs/gateway-api) — tag
-[`v1.7.0`](https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.0), asset `https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml` (sha256 `4e2602c4cbe1afbc394d86f4ac6522e1a5263b01133bba1e40a6d1a549e753a1`),
+[`v1.7.1`](https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.7.1), asset `https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.1/standard-install.yaml` (sha256 `cf9ea2a1d53aec68bacc6cc47985cdd8143b6fb217ef6e6944693555acb67f54`),
 licence Apache-2.0.
 
 ```sh
-helm upgrade --install gateway-api-crds oci://ghcr.io/ychan-alt/charts/gateway-api-crds --version 1.7.0 \
+helm upgrade --install gateway-api-crds oci://ghcr.io/ychan-alt/charts/gateway-api-crds --version 1.7.1 \
   -n gateway-api-crds --create-namespace --take-ownership --force-conflicts
 ```
 

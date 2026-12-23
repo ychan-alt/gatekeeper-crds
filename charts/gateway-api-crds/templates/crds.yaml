@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   labels:
@@ -1419,7 +1419,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: gatewayclasses.gateway.networking.k8s.io
@@ -2013,7 +2013,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: gateways.gateway.networking.k8s.io
@@ -4810,7 +4810,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: grpcroutes.gateway.networking.k8s.io
@@ -6710,7 +6710,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: httproutes.gateway.networking.k8s.io
@@ -13597,7 +13597,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: listenersets.gateway.networking.k8s.io
@@ -14368,7 +14368,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: referencegrants.gateway.networking.k8s.io
@@ -14793,7 +14793,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: tcproutes.gateway.networking.k8s.io
@@ -16310,7 +16310,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: tlsroutes.gateway.networking.k8s.io
@@ -18700,7 +18700,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     api-approved.kubernetes.io: https://github.com/kubernetes-sigs/gateway-api/pull/5371
-    gateway.networking.k8s.io/bundle-version: v1.7.0
+    gateway.networking.k8s.io/bundle-version: v1.7.1
     gateway.networking.k8s.io/channel: standard
     helm.sh/resource-policy: keep
   name: udproutes.gateway.networking.k8s.io
