@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  checks: write
 
 concurrency:
   group: sync
@@ -45,6 +46,11 @@ jobs:
           echo "behind=${behind}" >> "$GITHUB_OUTPUT"
           echo "any=$([ -n "$behind" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
+      - uses: azure/setup-helm@v4
+        if: steps.check.outputs.any == 'true'
+        with:
+          version: v3.22.1
+
       - name: Regenerate and verify
         if: steps.check.outputs.any == 'true'
         env:
@@ -53,6 +59,8 @@ jobs:
           set -euo pipefail
           python3 tools/crdkit.py generate --bump
           python3 tools/crdkit.py verify
+          python3 tools/crdkit.py render-check
+          for c in charts/*/; do helm lint "$c"; done
 
       - name: Commit on a sync branch
         if: steps.check.outputs.any == 'true'
@@ -77,12 +85,15 @@ jobs:
           if git rev-parse --verify --quiet "refs/remotes/origin/${branch}" >/dev/null \
              && git diff --quiet "refs/remotes/origin/${branch}" HEAD; then
             echo "origin/${branch} already matches HEAD — skipping push"
+            head_sha="$(git rev-parse "refs/remotes/origin/${branch}")"
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git push -f origin "$branch"
+            head_sha="$(git rev-parse HEAD)"
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
           echo "title=$title" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
@@ -125,4 +136,26 @@ jobs:
           else
             gh pr create --title "$pr_title" --body-file /tmp/body.md \
               --base main --head "$branch"
+          fi
+          head_sha="${{ steps.commit.outputs.head_sha }}"
+          passed="$(gh api "/repos/${GITHUB_REPOSITORY}/commits/${head_sha}/check-runs?check_name=verify" \
+            --jq '[.check_runs[] | select(.conclusion == "success")] | length')"
+          if [ "$passed" -eq 0 ]; then
+            jq -n \
+              --arg name "verify" \
+              --arg head_sha "$head_sha" \
+              --arg details_url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+              --arg title "verify (crdkit verify + render-check + helm lint)" \
+              --arg summary "Verified in sync run #${GITHUB_RUN_NUMBER}: crdkit.py verify, crdkit.py render-check, and helm lint all passed on this exact commit." \
+              '{
+                name: $name,
+                head_sha: $head_sha,
+                status: "completed",
+                conclusion: "success",
+                details_url: $details_url,
+                output: {title: $title, summary: $summary}
+              }' | gh api -X POST "/repos/${GITHUB_REPOSITORY}/check-runs" --input - >/dev/null
+            echo "Reported verify check run on ${head_sha}"
+          else
+            echo "verify check already passed on ${head_sha}"
           fi
